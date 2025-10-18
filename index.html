@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Quiz Tester</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- SheetJS for Excel import -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <input id="excel-file" type="file" accept=".xlsx,.xls" />
+    <button id="load-btn">Load Quiz</button>
+
+    <label class="control-inline">
+      <input id="randomize" type="checkbox" /> Randomize
+    </label>
+
+    <label class="control-inline">
+      Limit: <input id="limit" type="number" min="1" style="width:64px" />
+    </label>
+
+    <button id="theme-toggle">🌙 Dark Mode</button>
+
+    <div id="score-display" aria-live="polite">Score: -</div>
+
+    <button id="toggle-bar-btn">Hide Bar</button>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-container">
+    <main id="quiz-container" aria-label="Quiz area"></main>
+
+    <aside id="question-nav" aria-label="Questions sidebar">
+      <h3>Questions</h3>
+      <div id="question-list" role="list"></div>
+
+      <div class="legend">
+        <div><span class="legend-box blue"></span>Answered</div>
+        <div><span class="legend-box yellow"></span>Current</div>
+        <div><span class="legend-box green"></span>Correct</div>
+        <div><span class="legend-box red"></span>Incorrect</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="btn-bar">
+    <button id="submit-btn">Submit Answers</button>
+    <button id="reset-btn">Reset Quiz</button>
+  </div>
+
+  <button id="scroll-top" title="Back to top">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
